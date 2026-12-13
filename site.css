@@ -246,6 +246,19 @@ strong { color: var(--ink); font-weight: 600; }
 }
 .pills a:hover { border-color: var(--accent); color: var(--ink); }
 
+/* ---------- other services list ---------- */
+
+.service-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px; border-top: 1px solid var(--line);
+}
+.service-list li { border-bottom: 1px solid var(--line); padding: 20px 0; }
+.service-list h3 { font-size: 1.0625rem; margin-bottom: .3em; }
+.service-list p { font-size: .9375rem; color: var(--muted); margin: 0; }
+.service-list a { font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap; }
+.service-list a:hover { text-decoration: underline; }
+
 /* ---------- contact band ---------- */
 
 .contact-band { background: var(--ink); color: #c9d0da; padding: clamp(44px, 5vw, 72px) 0; }
@@ -406,7 +419,7 @@ strong { color: var(--ink); font-weight: 600; }
 
 @media (max-width: 760px) {
   .groups { grid-template-columns: minmax(0, 1fr); }
-  .cards, .tracks, .steps, .gallery { grid-template-columns: minmax(0, 1fr); }
+  .cards, .tracks, .steps, .gallery, .service-list { grid-template-columns: minmax(0, 1fr); }
   .split { grid-template-columns: minmax(0, 1fr); }
   .related ul { grid-template-columns: minmax(0, 1fr); }
   .steps { gap: 24px; }
