@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advertising in Kochi: Outdoor, Print and Digital | Truston</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/truston-favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/truston-favicon-16.png">
+    <link rel="icon" type="image/svg+xml" href="/truston-favicon-32.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/truston-avatar-512.png">
+    <link rel="canonical" href="https://trustonsolutions.in/advertising/">
+    <meta name="description" content="Advertising in Kochi and Kerala: billboards and outdoor, print and local media, digital campaigns, creative and artwork, planned and placed from Ernakulam.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --navy: #1a365d;
+            --logo-blue: #2b6cb0;
+            --gold: #c5a059;
+            --light: #f8fafc;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--light); color: #333; line-height: 1.6; overflow-x: hidden; }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 10px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Responsive Logo Size */
+        .logo-img {
+            height: 60px; /* horizontal lockup, 4.8:1 */
+            width: auto;
+            display: block;
+            transition: 0.3s ease;
+        }
+
+        /* Desktop Menu */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-menu li { margin-left: 30px; }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .nav-menu a:hover { color: var(--gold); }
+
+        .btn-email {
+            background: var(--navy);
+            color: var(--white) !important;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--navy);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 80vh;
+            padding: 180px 20px 80px;
+            background: linear-gradient(rgba(26, 54, 93, 0.85), rgba(26, 54, 93, 0.85)), 
+                        url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 20px; }
+        .hero span { color: var(--gold); }
+        .hero p { font-size: clamp(1rem, 2vw, 1.3rem); max-width: 800px; opacity: 0.9; }
+
+        /* Services Section */
+        .services { padding: 80px 0; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-bottom: 4px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-bottom-color: var(--gold);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .card i { font-size: 3rem; color: var(--logo-blue); margin-bottom: 20px; }
+        .card h3 { color: var(--navy); margin-bottom: 15px; }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 2px 5px 15px rgba(0,0,0,0.3);
+            z-index: 1001;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        /* Footer */
+        footer {
+            background: var(--navy);
+            color: var(--white);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE BREAKPOINTS */
+        @media (max-width: 992px) {
+            .logo-img { height: 48px; }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            
+            /* Toggle Menu visibility */
+            .nav-menu {
+                display: none; /* Hidden by default on mobile */
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-menu.active { display: flex; }
+
+            .nav-menu li { margin: 15px 0; }
+            .logo-img { height: 40px; }
+            .hero { padding-top: 150px; }
+        }
+
+        /* Page hero */
+        .page-hero {
+            padding: 200px 20px 60px;
+            background: linear-gradient(rgba(26, 54, 93, 0.92), rgba(26, 54, 93, 0.92)),
+                        url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+        }
+        .page-hero h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); max-width: 900px; margin: 0 auto; }
+
+        /* Page body */
+        .page-body { padding: 60px 0 40px; }
+        .page-body .container { max-width: 820px; }
+        .page-body p { margin-bottom: 18px; font-size: 1.05rem; }
+        .page-body h2 { color: var(--navy); font-size: clamp(1.25rem, 3vw, 1.6rem); margin: 40px 0 15px; }
+        .page-body ul { margin: 0 0 20px 24px; }
+        .page-body ul li { margin-bottom: 10px; font-size: 1.05rem; }
+
+        .fee-note {
+            background: var(--white);
+            border-left: 4px solid var(--gold);
+            padding: 18px 22px;
+            margin: 34px 0 0;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .fee-note p { margin: 0; }
+
+        .cta-block {
+            background: var(--navy);
+            color: var(--white);
+            padding: 32px;
+            border-radius: 12px;
+            margin: 30px 0 0;
+        }
+        .cta-block p { margin: 0; font-size: 1.05rem; }
+        .cta-block a { color: var(--gold); }
+
+        /* Related links */
+        .related { padding: 30px 0 80px; }
+        .related h2 { color: var(--navy); text-align: center; font-size: clamp(1.25rem, 3vw, 1.6rem); margin-bottom: 25px; }
+        .related ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .related a {
+            display: block;
+            background: var(--white);
+            padding: 16px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-bottom: 3px solid transparent;
+            transition: 0.3s;
+        }
+        .related a:hover { border-bottom-color: var(--gold); }
+
+        @media (max-width: 768px) {
+            .page-hero { padding-top: 170px; }
+            .page-body { padding: 40px 0 20px; }
+            .cta-block { padding: 24px; }
+        }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://trustonsolutions.in/#business",
+      "name": "Truston Solutions",
+      "url": "https://trustonsolutions.in/",
+      "logo": "https://trustonsolutions.in/truston-logo-horizontal-2048.png",
+      "image": "https://trustonsolutions.in/truston-avatar-512.png",
+      "telephone": "+919645800602",
+      "email": "hi@trustonsolutions.in",
+      "currenciesAccepted": "INR",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "36/267, Mannath Building",
+        "addressLocality": "Thrikkakara",
+        "addressRegion": "Kerala",
+        "postalCode": "682021",
+        "addressCountry": "IN"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Kakkanad"
+        },
+        {
+          "@type": "City",
+          "name": "Thrikkakara"
+        },
+        {
+          "@type": "City",
+          "name": "Ernakulam"
+        },
+        {
+          "@type": "City",
+          "name": "Kochi"
+        },
+        {
+          "@type": "City",
+          "name": "Aluva"
+        },
+        {
+          "@type": "City",
+          "name": "Angamaly"
+        },
+        {
+          "@type": "City",
+          "name": "Perumbavoor"
+        },
+        {
+          "@type": "City",
+          "name": "Muvattupuzha"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "10:00",
+          "closes": "17:00"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Advertising and campaign planning",
+      "serviceType": "outdoor and billboard advertising, print media, digital campaigns, creative and artwork",
+      "provider": {
+        "@id": "https://trustonsolutions.in/#business"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Kochi"
+        },
+        {
+          "@type": "City",
+          "name": "Ernakulam"
+        },
+        {
+          "@type": "City",
+          "name": "Kakkanad"
+        },
+        {
+          "@type": "City",
+          "name": "Thrikkakara"
+        },
+        {
+          "@type": "State",
+          "name": "Kerala"
+        }
+      ],
+      "url": "https://trustonsolutions.in/advertising/"
+    }
+  ]
+}
+    </script></head>
+<body>
+
+    <nav>
+        <div class="container nav-flex">
+            <a href="/">
+                <img src="/truston-logo-horizontal-2048.png" alt="Truston Solutions Logo" class="logo-img" width="289" height="60">
+            </a>
+
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <ul class="nav-menu" id="nav-list">
+                <li><a href="/">Home</a></li>
+                <li><a href="/#services">Services</a></li>
+                <li><a href="/gst-services/">GST</a></li>
+                <li><a href="mailto:hi@trustonsolutions.in" class="btn-email">Email Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-hero">
+        <div class="container">
+            <h1>Advertising and campaign work in Kochi and Ernakulam</h1>
+        </div>
+    </header>
+
+    <main class="page-body">
+        <div class="container">
+                <p>Most small businesses in Kerala do not need an agency with a strategy deck. They need a board on the right road, a set of posters that look like they belong to the same brand, and a campaign that runs on the days it was promised. We plan and place advertising for businesses in Kochi and Ernakulam, from a single billboard to a full campaign across outdoor, print and digital.</p>
+
+                <h2>What we handle</h2>
+                <ul>
+                    <li><strong>Outdoor and billboards.</strong> Site selection based on who passes and when, the size and the format that suits the location, and the permissions and printing that go with it.</li>
+                    <li><strong>Print and local media.</strong> Newspaper inserts, local publications, pamphlets and directories, with the reach and the rate explained rather than bundled.</li>
+                    <li><strong>Digital.</strong> Social media campaigns, search advertising and the landing pages they point at, run by people who will tell you when a channel is not worth the money.</li>
+                    <li><strong>Creative and artwork.</strong> The design itself: the layout, the photograph, the copy, and the print-ready file that the printer will not send back.</li>
+                    <li><strong>Campaign planning.</strong> What runs where, for how long, at what cost, and what you get to measure at the end.</li>
+                    <li><strong>Events and activation.</strong> Stalls, launches and local sponsorships, coordinated with the event side of the business.</li>
+                </ul>
+
+                <h2>How a campaign runs</h2>
+                <ul>
+                    <li><strong>Brief.</strong> What you sell, who buys it, the area you care about, and the budget, which is the number that decides everything else.</li>
+                    <li><strong>Plan and quote.</strong> Two or three routes, each with the media named and the cost split between space, printing and production.</li>
+                    <li><strong>Creative.</strong> Artwork prepared for each medium separately, because a billboard and an Instagram post are not the same design at different sizes.</li>
+                    <li><strong>Placement.</strong> Booking, printing, installation, and the proof that it went up where it was supposed to.</li>
+                    <li><strong>Report.</strong> What ran, where, for how long, and what it cost, in a form you can compare against the next campaign.</li>
+                </ul>
+
+                <h2>What we need from you</h2>
+                <ul>
+                    <li>The offer, in one sentence, and the area you want to reach.</li>
+                    <li>Budget, split into what you can spend on media and what you can spend on making the material.</li>
+                    <li>Any brand assets you already have: the logo, the colours, photographs, the typeface.</li>
+                    <li>The dates, if the campaign is tied to a launch, a festival or a season.</li>
+                </ul>
+
+                <h2>What we will not promise</h2>
+                <p>We will not promise you a number of enquiries or sales from a campaign. What we can do is show you what ran, what it cost and what it produced, so the next decision is made on evidence rather than on how the pitch felt.</p>
+
+            <div class="cta-block">
+                <p>Call +91 9645800602 or message us on WhatsApp. Tell us what you need and we will tell you what it takes before you commit to anything.</p>
+            </div>
+        </div>
+    </main>
+
+    <section class="related">
+        <h2>Other pages</h2>
+        <ul>
+                    <li><a href="/interior-decor/">Interior design and decor</a></li>
+                    <li><a href="/events/">Event management in Kerala</a></li>
+                    <li><a href="/travel-management/">Travel agency services</a></li>
+                    <li><a href="/about/">About Truston Solutions</a></li>
+        </ul>
+    </section>
+
+    <a href="https://wa.me/919645800602" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer>
+        <div class="container">
+            <p><strong>Truston Solutions</strong></p>
+            <p>36/267, Mannath Building, Thrikkakara, Ernakulam, Kerala, 682021</p>
+            <p style="margin: 10px 0;">Contact: +91 9645800602 | hi@trustonsolutions.in</p>
+            <p style="margin-top:20px; opacity:0.6; font-size:0.8rem;">&copy; 2026 Truston Solutions. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+
+        menuToggle.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navList.classList.remove('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
